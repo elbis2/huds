@@ -1,0 +1,17 @@
+name: huds
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  huds-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu cek
+        uses: actions/checkout@v4
+
+      - name: huds adimini calistir
+        run: echo "huds dosyasi calistirildi"
