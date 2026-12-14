@@ -1,17 +1,25 @@
-name: huds
-
-on:
-  workflow_dispatch:
-  push:
-    branches: [ "main" ]
+name: build
+on: [pull_request, push]
 
 jobs:
-  huds-job:
-    runs-on: ubuntu-latest
-
+  build:
+    runs-on: ubuntu-24.04
     steps:
-      - name: Depoyu cek
-        uses: actions/checkout@v4
-
-      - name: huds adimini calistir
-        run: echo "huds dosyasi calistirildi"
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: build
+        run: ./gradlew build
+      - name: capture build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: Artifacts
+          path: build/libs/
