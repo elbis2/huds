@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "prohud",
+  "version": "${version}",
+  "name": "Pro PvP HUD",
+  "environment": "client",
+  "mixins": ["prohud.mixins.json"],
+  "entrypoints": { "client": ["com.hakan.prohud.ProHud"] },
+  "depends": { "fabricloader": ">=0.18.1", "minecraft": "1.21.11", "java": ">=21", "fabric-api": "*" }
+}
